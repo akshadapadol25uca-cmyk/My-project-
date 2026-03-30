@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Great Wall of China – Akshada Padol</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink:      #1a1208;
+      --parchment:#f5eed8;
+      --warm:     #c8813a;
+      --rust:     #9b3a1a;
+      --stone:    #7a6e5f;
+      --mist:     #ddd5c0;
+      --gold:     #d4a843;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--parchment);
+      color: var(--ink);
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='%23c8813a' opacity='0.12'/%3E%3C/svg%3E");
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(160deg, #1a1208 0%, #3b2610 60%, #5c3d1e 100%);
+      color: var(--parchment);
+      text-align: center;
+      padding: 60px 24px 50px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 38px,
+        rgba(200,129,58,.08) 38px, rgba(200,129,58,.08) 40px
+      );
+    }
+    header .subtitle {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 300;
+      letter-spacing: .35em;
+      font-size: .75rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    header h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.7rem, 5vw, 3.4rem);
+      line-height: 1.2;
+      color: #fff;
+      text-shadow: 0 2px 18px rgba(0,0,0,.6);
+      position: relative;
+    }
+    header h1 span { color: var(--gold); }
+    .header-rule {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      margin: 22px auto 0;
+    }
+    .header-rule span { height:1px; width:80px; background:var(--gold); opacity:.6; }
+    .header-rule em {
+      font-style: normal; color: var(--warm);
+      font-size: .8rem; letter-spacing:.2em; text-transform:uppercase;
+    }
+
+    /* ── WRAPPER ── */
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px 60px; }
+
+    /* ── SECTION HEADERS ── */
+    h2 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.1rem, 3vw, 1.55rem);
+      color: var(--rust);
+      margin: 48px 0 16px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    h2::after {
+      content: '';
+      position: absolute; bottom:0; left:0;
+      width:52px; height:2px; background:var(--gold);
+    }
+
+    /* ── INTRO BAND ── */
+    .intro-band {
+      background: var(--ink);
+      color: var(--parchment);
+      border-radius: 4px;
+      padding: 28px 32px;
+      margin: 40px 0 0;
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      text-align: center;
+      border-left: 5px solid var(--gold);
+    }
+
+    /* ── IMAGES ── */
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: 32px 0;
+    }
+    .gallery figure {
+      overflow: hidden;
+      border-radius: 6px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.2);
+      position: relative;
+    }
+    .gallery img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      height: 400px;
+      transition: transform .5s ease;
+    }
+    .gallery figure:hover img { transform: scale(1.03); }
+    .gallery figcaption {
+      position: absolute; bottom:0; left:0; right:0;
+      background: linear-gradient(transparent, rgba(0,0,0,.7));
+      color: #fff;
+      font-size: .8rem;
+      letter-spacing: .06em;
+      text-align: center;
+      padding: 28px 14px 14px;
+    }
+
+    /* ── PARAGRAPHS ── */
+    p {
+      font-size: 1rem;
+      color: #2e2518;
+      margin-bottom: 1.2rem;
+    }
+    p strong { color: var(--rust); font-weight: 600; }
+
+    /* ── FACT LIST ── */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .fact-card {
+      background: #fff;
+      border: 1px solid var(--mist);
+      border-top: 3px solid var(--warm);
+      border-radius: 4px;
+      padding: 16px 18px;
+      font-size: .93rem;
+    }
+    .fact-card::before {
+      content: '✦';
+      color: var(--gold);
+      margin-right: 7px;
+      font-size: .85rem;
+    }
+
+    /* ── TIMELINE STRIP ── */
+    .timeline {
+      display: flex;
+      overflow-x: auto;
+      gap: 0;
+      margin: 28px 0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .tl-item {
+      flex: 1;
+      min-width: 130px;
+      background: var(--ink);
+      color: var(--parchment);
+      padding: 18px 14px;
+      border-right: 1px solid rgba(255,255,255,.1);
+      text-align: center;
+    }
+    .tl-item:last-child { border-right: none; }
+    .tl-item .year {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: .85rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 5px;
+    }
+    .tl-item p { font-size: .78rem; color: var(--mist); margin:0; line-height:1.4; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: var(--mist);
+      text-align: center;
+      padding: 30px 20px;
+      font-size: .83rem;
+      letter-spacing: .05em;
+    }
+    footer strong { color: var(--gold); }
+
+    @media (max-width: 600px) {
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .gallery figure:first-child { grid-column: 1 / -1; }
+      .facts-grid { grid-template-columns: 1fr; }
+      .tl-item { min-width: 110px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+  <p class="subtitle">Historical Wonder · Submitted by Akshada Padol</p>
+  <h1>The <span>Great Wall</span><br>of China</h1>
+  <div class="header-rule">
+    <span></span><em>万里长城</em><span></span>
+  </div>
+</header>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<div class="container">
+
+  <p class="intro-band">
+    "The greatest wonder ever built by human hands — a ribbon of stone stretching across mountains, deserts, and centuries."
+  </p>
+
+  <!-- Images -->
+  <div class="gallery">
+    <figure>
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGmYmcfXVdq1stJzZUnCqjC05aVc6tI1lJgjhq26qmv3uxfW4bQFQnvdc&s=10"
+        alt="Great Wall of China view 1"
+      />
+      <figcaption>The Great Wall — an enduring symbol of ancient Chinese civilization</figcaption>
+    </figure>
+    <figure>
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt493uocie5QvPhyx6F-VqNMx-g8FmB77enAgN0djSl7-EGjdY6tVwSMxb&s=10"
+        alt="Great Wall of China view 2"
+      />
+      <figcaption>Watchtowers rising above the mountain ridges along the Wall</figcaption>
+    </figure>
+    <figure>
+      <img
+        src="https://www.jaynevytours.com/assets/images/great-wall-of-china-facts.webp"
+        alt="Great Wall of China facts"
+      />
+      <figcaption>The Wall winds through mountains, deserts, and plateaus across 15 provinces</figcaption>
+    </figure>
+    <figure>
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/The_Great_Wall_of_China_at_Jinshanling-edit.jpg/1280px-The_Great_Wall_of_China_at_Jinshanling-edit.jpg"
+        alt="Great Wall at Jinshanling"
+      />
+      <figcaption>Jinshanling section — one of the best-preserved stretches near Beijing</figcaption>
+    </figure>
+  </div>
+
+  <!-- About -->
+  <h2>What Is the Great Wall?</h2>
+  <p>
+    The <strong>Great Wall of China</strong> (万里长城, Wànlǐ Chángchéng — "Ten-Thousand-Mile Long Wall") is a series of
+    fortifications built across the historical northern borders of ancient Chinese states and Imperial China.
+    It is the <strong>largest military structure ever constructed</strong>, comprising walls, watchtowers, beacon towers,
+    garrison stations, and passes. It was designed not as a single continuous barrier but as an integrated
+    defensive network protecting Chinese civilization from nomadic incursions.
+  </p>
+  <p>
+    The most iconic sections visible today were built during the <strong>Ming Dynasty (1368–1644 AD)</strong>,
+    predominantly using fired bricks and stone. Earlier versions date back to the 7th century BC, built from
+    rammed earth and wood. The total length of all sections across all dynasties is estimated at over
+    <strong>21,196 kilometres (13,171 miles)</strong>, according to a 2012 Chinese archaeological survey.
+  </p>
+
+  <!-- Location & History -->
+  <h2>Location &amp; Historical Background</h2>
+  <p>
+    The Wall stretches from <strong>Shanhaiguan on the Bohai Sea coast</strong> in the east (Hebei Province)
+    to <strong>Jiayuguan in the Gobi Desert</strong> in the west (Gansu Province), passing through mountains,
+    plateaus, and grasslands across <strong>15 Chinese provinces and autonomous regions</strong>.
+    The most visited and photographed section is near <strong>Beijing</strong>, including
+    Badaling, Mutianyu, and Jinshanling.
+  </p>
+  <p>
+    Construction began in earnest under <strong>Emperor Qin Shi Huang</strong> (~221–206 BC) who unified China and
+    ordered the joining of existing northern walls to create a cohesive frontier barrier. Subsequent dynasties —
+    Han, Sui, Jin, and Ming — each extended and renovated the Wall to meet evolving military needs.
+    The Ming emperors invested most heavily in stone construction, building watchtowers every 300–500 metres
+    to allow rapid communication and troop deployment.
+  </p>
+
+  <!-- Importance -->
+  <h2>Historical Importance</h2>
+  <p>
+    The Great Wall served as <strong>military defence, customs control, and a communication highway</strong>.
+    Smoke and fire signals relayed messages along the Wall in minutes across vast distances. It also
+    regulated trade along the <strong>Silk Road</strong>, controlling the flow of goods, people, and ideas
+    between China and Central Asia. Beyond defence, it became a <strong>symbol of Chinese unity and imperial power</strong>
+    — a physical manifestation of a civilisation's determination to define and protect its borders.
+  </p>
+  <p>
+    Today it is a <strong>UNESCO World Heritage Site</strong> (inscribed 1987) and one of the
+    <em>New Seven Wonders of the World</em> (2007). It attracts over <strong>10 million visitors annually</strong>
+    and remains one of the most enduring symbols of human ambition, engineering ingenuity, and historical legacy.
+  </p>
+
+  <!-- Timeline -->
+  <h2>Construction Timeline</h2>
+  <div class="timeline">
+    <div class="tl-item"><span class="year">7th c. BC</span><p>Early walls built by Chu &amp; Qi states</p></div>
+    <div class="tl-item"><span class="year">221 BC</span><p>Qin Shi Huang connects walls into one system</p></div>
+    <div class="tl-item"><span class="year">206 BC–220 AD</span><p>Han Dynasty extends westward to Dunhuang</p></div>
+    <div class="tl-item"><span class="year">1368–1644</span><p>Ming Dynasty builds the iconic stone wall</p></div>
+    <div class="tl-item"><span class="year">1987</span><p>UNESCO World Heritage inscription</p></div>
+    <div class="tl-item"><span class="year">2007</span><p>Named a New Seven Wonder of the World</p></div>
+  </div>
+
+  <!-- Facts -->
+  <h2>Interesting Facts</h2>
+  <div class="facts-grid">
+    <div class="fact-card">At its widest, the Wall is <strong>9 metres (30 ft) tall</strong> and up to <strong>9 metres wide</strong> — wide enough for five cavalry soldiers to ride side by side.</div>
+    <div class="fact-card">An estimated <strong>400,000 workers died</strong> during construction; many were buried within the Wall itself, earning it the nickname <em>"the longest cemetery on Earth."</em></div>
+    <div class="fact-card">The myth that the Wall is visible from space with the naked eye is <strong>false</strong> — NASA and Chinese astronaut Yang Liwei both confirmed it cannot be seen from low Earth orbit.</div>
+    <div class="fact-card">The sticky rice mortar used in Ming-era construction was so durable that it is still <strong>holding sections together</strong> more than 600 years later.</div>
+    <div class="fact-card">Over <strong>30% of the original Wall has disappeared</strong> due to erosion, vandalism, and the removal of bricks by local villagers for building homes.</div>
+    <div class="fact-card">Watchtowers were spaced so that each was within <strong>sight and signal-fire range</strong> of the next, forming an ancient real-time communication network.</div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <p>Submitted by <strong>Akshada Padol</strong> &nbsp;|&nbsp; Historical Place Assignment &nbsp;|&nbsp; 2024</p>
+  <p style="margin-top:8px; font-size:.75rem; color:#7a6e5f;">
+    Sources: UNESCO World Heritage Centre · National Geographic · China National Tourism Administration
+  </p>
+</footer>
+
+</body>
+</html>
